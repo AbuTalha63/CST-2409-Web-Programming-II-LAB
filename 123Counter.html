@@ -9,22 +9,20 @@
 	</head>
 	<body>
 		<h1>Crazy Numbers | Developer: Usman, Muhammad</h1>
-		<div id="numbers">
-
-			<div><span class="_4 letter">q</span></div>
-			<div><span class="_2 letter">M</span></div>
-			<div><span class="_5 _number">123</span></div>
-			<div><span class="_5 _number">456</span></div>
-
-		</div>
-
-
+		<div id="numbers"></div>
+		
 		<script>
+
+			function build($goto = 100) {
+				for (let i=0; 1 < $goto; i++){
+					createDivNumbers()
+				}
+			}
 
 			function createDivNumbers() {
 				let divNumbers = document.getElementById("numbers");
 				let div = document.createElement("div");
-				div.innerHTML = "<span class='_5 _number'>215</span>";
+				div.innerHTML = `<span class='_5 _number'>{}</span>`;
 
 				divNumbers.appendChild(div);
 
