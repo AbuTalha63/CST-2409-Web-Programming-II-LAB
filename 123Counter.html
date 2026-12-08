@@ -14,23 +14,31 @@
 	<div id="numbers"></div>
 
 	<script>
+
+
 		let divNumbers = document.getElementById("numbers");
 
 		function getNumbers($min = 0, $max = 4) {
 			return Math.floor(Math.random() * ($max - $min) + $min)
 		}
 
+		const $class = ["_1", "_2", "_3", "_4", "_5"];
+
 		function build($goto = 100) {
+
+			let divNumbers = document.getElementById("numbers");
 			divNumbers.innerHTML = "";
 			for (let i = 0; i < $goto; i++) {
-				createDivNumbers()
-				console.log("i is", i); // for debugging
+				createDivNumbers(divNumbers, i);
+				// console.log("i is", i); // for debugging
 			}
 		}
-		function createDivNumbers() {
+		function createDivNumbers(divNumbers, $input = 215) {
 			let div = document.createElement("div");
-			div.innerHTML = `<span class='_5 _number'>{}</span>`;
+			div.innerHTML = `<span class=' _number'>${$input} </span>`;
 
+			const _class = $class[ getNumbers() ];
+			div.querySelector("span").classList.add(_class);
 			divNumbers.appendChild(div);
 		}
 
