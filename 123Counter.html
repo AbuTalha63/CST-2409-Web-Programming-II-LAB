@@ -1,34 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Counter</title>
-		<link rel="stylesheet" href="number.css">
-		<link rel="icon" type="image/x-icon" href="favicon.ico">
-	</head>
-	<body>
-		<h1>Crazy Numbers | Developer: Usman, Muhammad</h1>
-		<div id="numbers"></div>
-		
-		<script>
 
-			function build($goto = 100) {
-				for (let i=0; 1 < $goto; i++){
-					createDivNumbers()
-				}
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Counter</title>
+	<link rel="stylesheet" href="number.css">
+	<link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+
+<body>
+	<h1>Crazy Numbers | Developer: Usman, Muhammad</h1>
+	<div id="numbers"></div>
+
+	<script>
+		let divNumbers = document.getElementById("numbers");
+
+		function getNumbers($min = 0, $max = 4) {
+			return Math.floor(Math.random() * ($max - $min) + $min)
+		}
+
+		function build($goto = 100) {
+			divNumbers.innerHTML = "";
+			for (let i = 0; i < $goto; i++) {
+				createDivNumbers()
+				console.log("i is", i); // for debugging
 			}
+		}
+		function createDivNumbers() {
+			let div = document.createElement("div");
+			div.innerHTML = `<span class='_5 _number'>{}</span>`;
 
-			function createDivNumbers() {
-				let divNumbers = document.getElementById("numbers");
-				let div = document.createElement("div");
-				div.innerHTML = `<span class='_5 _number'>{}</span>`;
+			divNumbers.appendChild(div);
+		}
 
-				divNumbers.appendChild(div);
+	</script>
 
-			}
+</body>
 
-		</script>
-
-	</body>
 </html>
