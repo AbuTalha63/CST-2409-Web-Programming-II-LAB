@@ -23,13 +23,27 @@
 		}
 
 		const $class = ["_1", "_2", "_3", "_4", "_5"];
+		const alphabet = "abcdefghijklmnopqrstuvwxyz".split("");
+
+		function getABC() {
+			let currentLetter = alphabet[ getNumbers(0,25) ];
+			return currentLetter;
+		}
 
 		function build($goto = 100) {
 
 			let divNumbers = document.getElementById("numbers");
 			divNumbers.innerHTML = "";
+			let input = 0;
 			for (let i = 0; i < $goto; i++) {
-				createDivNumbers(divNumbers, i);
+
+				const diplayLetter = i % 7 == 0 || i % 4 == 0;
+				if (diplayLetter == true)
+					input = getABC();
+				else
+					input = getNumbers(1_000, 3_000);
+
+				createDivNumbers(divNumbers, input);
 				// console.log("i is", i); // for debugging
 			}
 		}
@@ -37,7 +51,7 @@
 			let div = document.createElement("div");
 			div.innerHTML = `<span class=' _number'>${$input} </span>`;
 
-			const _class = $class[ getNumbers() ];
+			const _class = $class[getNumbers()];
 			div.querySelector("span").classList.add(_class);
 			divNumbers.appendChild(div);
 		}
